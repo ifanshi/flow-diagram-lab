@@ -1,0 +1,30 @@
+digraph ATM {
+rankdir=TB;
+start [shape=oval,label="START"];
+pin [shape=parallelogram,label="Enter PIN"];
+check [shape=diamond,label="PIN correct?"];
+block [shape=box,label="Block Card"];
+amount [shape=parallelogram,label="Enter Amount"];
+m20 [shape=diamond,label="Multiple of 20?"];
+limit [shape=diamond,label="Daily Limit OK?"];
+bal [shape=diamond,label="Balance OK?"];
+cash [shape=box,label="Dispense Cash"];
+again [shape=diamond,label="Another Transaction?"];
+end [shape=oval,label="END"];
+
+start->pin->check;
+check->pin[label="NO"];
+check->amount[label="YES"];
+pin->block[label="3 attempts"];
+block->end;
+amount->m20;
+m20->amount[label="NO"];
+m20->limit[label="YES"];
+limit->amount[label="NO"];
+limit->bal[label="YES"];
+bal->amount[label="NO"];
+bal->cash[label="YES"];
+cash->again;
+again->amount[label="YES"];
+again->end[label="NO"];
+}

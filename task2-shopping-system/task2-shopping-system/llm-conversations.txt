@@ -1,0 +1,6 @@
+User: Write pseudocode for online shopping cart system.
+LLM: Generated pseudocode with loops and conditions.
+User: Convert pseudocode to DOT.
+LLM: Provided Graphviz flowchart.
+User: Convert pseudocode to Mermaid.
+LLM: Provided Mermaid flowchart.

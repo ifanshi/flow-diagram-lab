@@ -1,0 +1,30 @@
+digraph Hospital {
+rankdir=TB;
+
+start [shape=oval,label="START"];
+id [shape=parallelogram,label="Enter Patient ID"];
+menu [shape=diamond,label="Select Action"];
+appoint [shape=box,label="Make Appointment"];
+test [shape=box,label="View Test Results"];
+exist [shape=diamond,label="Tests Exist?"];
+ready [shape=diamond,label="Results Ready?"];
+display [shape=parallelogram,label="Display Results"];
+sms [shape=box,label="Send SMS"];
+again [shape=diamond,label="Another Action?"];
+end [shape=oval,label="END"];
+
+start->id->menu;
+menu->appoint[label="1"];
+menu->test[label="2"];
+
+appoint->sms->again;
+test->exist;
+exist->end[label="NO"];
+exist->ready[label="YES"];
+ready->display[label="YES"];
+ready->again[label="NO"];
+display->again;
+
+again->menu[label="YES"];
+again->end[label="NO"];
+}

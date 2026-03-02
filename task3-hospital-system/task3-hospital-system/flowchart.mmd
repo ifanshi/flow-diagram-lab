@@ -1,0 +1,19 @@
+flowchart TD
+A([START])-->B[/Enter Patient ID/]
+B-->C{Select Action}
+C--1-->D[Make Appointment]
+C--2-->E[View Test Results]
+
+D-->F[Confirm Appointment]
+F-->G[Send SMS]
+G-->H{Another Action?}
+
+E-->I{Tests Exist?}
+I--NO-->Z([END])
+I--YES-->J{Results Ready?}
+J--YES-->K[/Display Results/]
+J--NO-->H
+K-->H
+
+H--YES-->C
+H--NO-->Z

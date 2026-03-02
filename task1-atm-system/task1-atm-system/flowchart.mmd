@@ -1,0 +1,16 @@
+flowchart TD
+A([START])-->B[/Enter PIN/]
+B-->C{PIN correct?}
+C--NO-->B
+C--YES-->D[/Enter Amount/]
+B--3 attempts-->E[Block Card]-->F([END])
+D-->G{Multiple of 20?}
+G--NO-->D
+G--YES-->H{Daily Limit OK?}
+H--NO-->D
+H--YES-->I{Balance OK?}
+I--NO-->D
+I--YES-->J[Dispense Cash]
+J-->K{Another Transaction?}
+K--YES-->D
+K--NO-->F

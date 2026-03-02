@@ -1,0 +1,30 @@
+digraph Shopping {
+rankdir=TB;
+
+start [shape=oval,label="START"];
+login [shape=diamond,label="User logged in?"];
+browse [shape=box,label="Browse Products"];
+stock [shape=diamond,label="In Stock?"];
+cart [shape=box,label="Add to Cart"];
+more [shape=diamond,label="Continue Shopping?"];
+min [shape=diamond,label="Cart >= $10?"];
+discount [shape=diamond,label="Discount Code?"];
+ship [shape=diamond,label="Free Shipping?"];
+pay [shape=box,label="Process Payment"];
+end [shape=oval,label="END"];
+
+start->login;
+login->browse[label="YES"];
+login->end[label="NO"];
+browse->stock;
+stock->cart[label="YES"];
+stock->browse[label="NO"];
+cart->more;
+more->browse[label="YES"];
+more->min[label="NO"];
+min->discount[label="YES"];
+min->end[label="NO"];
+discount->ship;
+ship->pay;
+pay->end;
+}

@@ -1,0 +1,18 @@
+flowchart TD
+A([START])-->B{User logged in?}
+B--NO-->Z([END])
+B--YES-->C[Browse Products]
+C-->D{In Stock?}
+D--NO-->C
+D--YES-->E[Add to Cart]
+E-->F{Continue Shopping?}
+F--YES-->C
+F--NO-->G{Cart >= $10?}
+G--NO-->Z
+G--YES-->H{Discount Code?}
+H--YES-->I[Apply Discount]
+H--NO-->J{Free Shipping?}
+I-->J
+J--YES-->K[Process Payment]
+J--NO-->K
+K-->Z

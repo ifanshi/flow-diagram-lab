@@ -1,0 +1,6 @@
+User: Write pseudocode for hospital appointment and test result system.
+LLM: Generated modular pseudocode.
+User: Convert to DOT.
+LLM: Provided Graphviz flowchart.
+User: Convert to Mermaid.
+LLM: Provided Mermaid flowchart.
